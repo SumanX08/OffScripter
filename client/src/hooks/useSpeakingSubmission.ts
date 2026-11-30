@@ -31,7 +31,6 @@ export function useSpeakingSubmission({attemptId, stopRecording, stopTranscripti
     return;
   }
 
-  const submissionStart = performance.now();
 
   try {
     setEnding(true);

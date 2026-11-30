@@ -276,7 +276,6 @@ export const useRealtimeTranscription = () => {
       }
 
       return new Promise((resolve, reject) => {
-        const start = performance.now();
 
         const timeout = setTimeout(() => {
           cleanup();

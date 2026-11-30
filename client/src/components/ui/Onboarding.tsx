@@ -40,8 +40,7 @@ export default function Onboarding() {
     try {
       setLoading(true);
 
-
-      const response = await api.post("/users/me", {
+ await api.post("/users/me", {
         username: normalizedUsername,
       });
 

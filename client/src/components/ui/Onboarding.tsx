@@ -15,7 +15,6 @@ export default function Onboarding() {
   const handleSubmit = async (event:SubmitEvent) => {
     event.preventDefault();
 
-    console.log("Onboarding form submitted");
 
     setError("");
 
@@ -41,14 +40,11 @@ export default function Onboarding() {
     try {
       setLoading(true);
 
-      console.log("Creating OffScripter profile...");
-      console.log("Username:", normalizedUsername);
 
       const response = await api.post("/users/me", {
         username: normalizedUsername,
       });
 
-      console.log("Profile created:", response.data);
 
       window.location.replace("/dashboard");
 

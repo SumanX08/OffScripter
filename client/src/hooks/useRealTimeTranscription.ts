@@ -150,9 +150,7 @@ export const useRealtimeTranscription = () => {
 
                 session.ready = true;
 
-                console.log(
-                  "[REALTIME] Ready to stream"
-                );
+              
 
                 for (const audio of session.pendingAudio) {
                   if (session.failed) break;
@@ -163,10 +161,7 @@ export const useRealtimeTranscription = () => {
                 break;
 
               case "delta":
-                console.log(
-                  "[TRANSCRIPT DELTA]",
-                  message.delta
-                );
+                
                 break;
 
               case "completed":
@@ -251,7 +246,6 @@ export const useRealtimeTranscription = () => {
 
         await context.resume();
 
-        console.log("[REALTIME] Audio capture started");
       } catch (error) {
         cleanup();
 
@@ -292,11 +286,7 @@ export const useRealtimeTranscription = () => {
         session.resolveFinal = (transcript) => {
           clearTimeout(timeout);
 
-          console.log(
-            "[PERF] Client finalization:",
-            (performance.now() - start).toFixed(2),
-            "ms"
-          );
+         
 
           resolve(transcript);
         };

@@ -82,7 +82,6 @@ export default function Dashboard() {
       const profile: UserProfile =
         profileResponse.data.data;
 
-        console.log(profile)
 
       const history: HistoryResponse =
         historyResponse.data.data;

@@ -96,9 +96,7 @@ export function useSpeakingSubmission({attemptId, stopRecording, stopTranscripti
         filename
       );
 
-      console.log(
-        "[SUBMISSION] Uploading backup audio"
-      );
+      
       return api.post(
         `/attempts/${attemptId}/submit-audio`,
         formData
@@ -111,9 +109,7 @@ export function useSpeakingSubmission({attemptId, stopRecording, stopTranscripti
 
     if (realtimeAvailableRef.current) {
       try {
-        console.log(
-          "[SUBMISSION] Using realtime transcript"
-        );
+        
 
         setEvaluationStage("analyzing");
         await api.post(
@@ -151,11 +147,7 @@ export function useSpeakingSubmission({attemptId, stopRecording, stopTranscripti
       await submitFallbackAudio();
     }
 
-    console.log(
-      "[PERF] End session to results:",
-      (performance.now() - submissionStart).toFixed(2),
-      "ms"
-    );
+    
 
     /*
      * Refresh cached data without delaying navigation.
